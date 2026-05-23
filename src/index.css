@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Pacifico&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm textured off-white — matches poster background */
+    --background: 40 25% 96%;
+    --foreground: 220 25% 12%;
+
+    --card: 40 18% 99%;
+    --card-foreground: 220 25% 12%;
+
+    --popover: 40 18% 99%;
+    --popover-foreground: 220 25% 12%;
+
+    /* Cyan Blue — "The" color, CTAs, healthcare (#19B5FE) */
+    --primary: 200 99% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Olive/Lime Green — "Hub" color, food, highlights (#A3C614 / olive-green from poster) */
+    --secondary: 73 82% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Magenta Pink — "Pet" color, offers, decor badges (#E6007E) */
+    --accent: 330 100% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Warm muted — poster has warm paper-like feel */
+    --muted: 38 18% 92%;
+    --muted-foreground: 220 10% 46%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 38 16% 87%;
+    --input: 38 16% 87%;
+    --ring: 200 99% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 40 18% 99%;
+    --sidebar-foreground: 220 25% 12%;
+    --sidebar-primary: 200 99% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 38 18% 94%;
+    --sidebar-accent-foreground: 220 25% 12%;
+    --sidebar-border: 38 16% 89%;
+    --sidebar-ring: 200 99% 55%;
+
+    /* Brand gradients */
+    --gradient-hero: linear-gradient(165deg, hsl(40 25% 96%), hsl(200 40% 95% / 0.4), hsl(38 20% 95%));
+    --gradient-warm: linear-gradient(135deg, hsl(40 25% 96%), hsl(38 20% 93%));
+  }
+
+  .dark {
+    --background: 220 18% 8%;
+    --foreground: 40 20% 95%;
+    --card: 220 18% 11%;
+    --card-foreground: 40 20% 95%;
+    --popover: 220 18% 11%;
+    --popover-foreground: 40 20% 95%;
+    --primary: 200 99% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 73 82% 40%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 330 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 55%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 200 99% 55%;
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 200 99% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 14%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 220 15% 16%;
+    --sidebar-ring: 200 99% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Brand typography — matches poster "The Pet Hub" styling */
+  .brand-the {
+    @apply text-primary font-display font-bold;
+  }
+  .brand-pet {
+    font-family: 'Pacifico', cursive;
+    @apply text-accent;
+  }
+  .brand-hub {
+    @apply text-secondary font-display font-bold;
+  }
+
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+  .hover-lift {
+    @apply transition-all duration-300 ease-out hover:-translate-y-1.5;
+    &:hover { box-shadow: 0 8px 32px hsl(30 15% 20% / 0.08); }
+  }
+  .hover-glow-primary:hover {
+    box-shadow: 0 4px 24px hsl(200 99% 55% / 0.2);
+  }
+  .hover-glow-secondary:hover {
+    box-shadow: 0 4px 24px hsl(73 82% 40% / 0.18);
+  }
+  .hover-glow-accent:hover {
+    box-shadow: 0 4px 24px hsl(330 100% 45% / 0.18);
+  }
+  .gradient-text-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(200 99% 55%), hsl(200 80% 42%));
+  }
+  .gradient-text-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(330 100% 45%), hsl(330 80% 55%));
+  }
+  .card-premium {
+    @apply bg-card rounded-2xl border border-border/50 transition-all duration-300 hover:-translate-y-0.5;
+    box-shadow: 0 1px 3px hsl(30 15% 20% / 0.04);
+    &:hover { box-shadow: 0 4px 16px hsl(30 15% 20% / 0.07); }
+  }
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+  .container-custom {
+    @apply max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12 xl:px-16;
+  }
+  .bg-section-warm {
+    background: var(--gradient-warm);
+  }
+  .bg-section-hero {
+    background: var(--gradient-hero);
+  }
+}
